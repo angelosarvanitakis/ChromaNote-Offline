@@ -18,7 +18,7 @@ interface NoteDao {
 
     @Transaction
     @Query("SELECT * FROM notes WHERE folder != :trashFolder ORDER BY isPinned DESC, updatedAt DESC")
-    suspend fun getAllNonTrashNotes(): List<NoteWithDetails>
+    suspend fun getAllNonTrashNotes(trashFolder: String = NoteFolder.TRASH): List<NoteWithDetails>
 
     @Transaction
     @Query("SELECT * FROM notes ORDER BY updatedAt DESC")
