@@ -1,0 +1,6 @@
+{
+  "name": "ChromaNote Offline",
+  "description": "Offline-first Kotlin Android notepad inspired by ColorNote, complete with compilable Gradle project, GitHub Actions APK workflow, Greek/English localization, widgets, reminders, SHA-256 PIN lock, and interactive live preview.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
