@@ -121,7 +121,7 @@ export function SettingsModal({
                   {t(lang, 'language')}
                 </div>
                 <div className="text-xs text-[#636159] dark:text-[#A3A096]">
-                  values/strings.xml · values-el/strings.xml
+                  English · Ελληνικά
                 </div>
               </div>
             </div>

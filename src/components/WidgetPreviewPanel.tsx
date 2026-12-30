@@ -172,7 +172,7 @@ export function WidgetPreviewPanel({
         </button>
 
         <div className="mt-8 text-xs text-white/65 tabular-nums">
-          StickyNoteWidgetProvider · {settings.widgetSize}
+          ChromaNote · {settings.widgetSize}
         </div>
       </div>
     </div>

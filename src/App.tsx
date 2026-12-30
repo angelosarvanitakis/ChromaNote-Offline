@@ -32,13 +32,13 @@ import {
 } from './types';
 import { t } from './i18n';
 import { loadNotes, loadSettings, saveNotes, saveSettings } from './utils/storage';
-import { downloadAndroidProjectZip } from './utils/androidProject';
+import { useOnlineStatus } from './hooks/usePWAInstall';
 import { NoteEditorModal } from './components/NoteEditorModal';
 import { CalendarPanel } from './components/CalendarPanel';
 import { WidgetPreviewPanel } from './components/WidgetPreviewPanel';
-import { AndroidProjectPanel } from './components/AndroidProjectPanel';
 import { SettingsModal } from './components/SettingsModal';
 import { PinModal } from './components/PinModal';
+import { PWAInstallButton } from './components/PWAInstallButton';
 
 export default function App() {
   const [notes, setNotes] = useState<NoteRecord[]>(() => loadNotes());
@@ -62,6 +62,7 @@ export default function App() {
 
   const fabRef = useRef<HTMLDivElement>(null);
   const lang = settings.language;
+  const isOnline = useOnlineStatus();
 
   useEffect(() => {
     saveNotes(notes);
@@ -217,7 +218,6 @@ export default function App() {
     { id: 'notes', label: t(lang, 'navNotes') },
     { id: 'calendar', label: t(lang, 'navCalendar') },
     { id: 'widgets', label: t(lang, 'navWidgets') },
-    { id: 'android', label: t(lang, 'navAndroid') },
   ];
 
   const folderCounts = useMemo(
@@ -257,12 +257,17 @@ export default function App() {
             ))}
           </nav>
 
-          <button
-            onClick={downloadAndroidProjectZip}
-            className="px-4 py-2 text-xs font-semibold rounded-lg bg-[#1C1B18] text-white dark:bg-[#EDEBE6] dark:text-[#121210] hover:opacity-90 transition-opacity whitespace-nowrap shrink-0"
-          >
-            {t(lang, 'downloadZip')}
-          </button>
+          <PWAInstallButton
+            lang={lang}
+            fallback={
+              <button
+                onClick={() => createNote('TEXT')}
+                className="px-4 py-2 text-xs font-semibold rounded-lg bg-[#1C1B18] text-white dark:bg-[#EDEBE6] dark:text-[#121210] hover:opacity-90 transition-opacity whitespace-nowrap shrink-0"
+              >
+                {t(lang, 'textNote')}
+              </button>
+            }
+          />
         </div>
 
         {/* Mobile navigation row */}
@@ -582,10 +587,6 @@ export default function App() {
             onOpenNote={openNote}
           />
         )}
-
-        {tab === 'android' && (
-          <AndroidProjectPanel lang={lang} onToast={showToast} />
-        )}
       </main>
 
       {/* Primary Floating Action Button (+): Text Note or Checklist */}
@@ -699,6 +700,13 @@ export default function App() {
             showToast(t(lang, 'pinEnabled'));
           }}
         />
+      )}
+
+      {/* Offline Connectivity Notice */}
+      {!isOnline && (
+        <div className="fixed bottom-6 left-6 z-40 px-3.5 py-2 rounded-xl bg-amber-600 text-white text-xs font-semibold shadow-lg">
+          {t(lang, 'offlineBanner')}
+        </div>
       )}
 
       {/* Toast Feedback */}

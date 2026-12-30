@@ -53,7 +53,7 @@ export function createSeedNotes(): NoteRecord[] {
       id: 'seed-2',
       title: 'Offline Architecture Notes',
       content:
-        'Everything runs 100% locally in Room SQLite with zero INTERNET permission.\n\nRelated notes: [[Weekend Grocery List]] and [[APK Release Checklist]].\n\nAndroid Gradle docs: https://developer.android.com/build',
+        'Everything runs 100% locally in your browser with Service Worker caching and zero cloud sync.\n\nRelated notes: [[Weekend Grocery List]] and [[PWA Setup Checklist]].\n\nInstall to your home screen for quick standalone access.',
       type: 'TEXT',
       colorKey: 'blue',
       isPinned: true,
@@ -67,7 +67,7 @@ export function createSeedNotes(): NoteRecord[] {
     },
     {
       id: 'seed-3',
-      title: 'APK Release Checklist',
+      title: 'PWA Setup Checklist',
       content: '',
       type: 'CHECKLIST',
       colorKey: 'green',
@@ -76,9 +76,9 @@ export function createSeedNotes(): NoteRecord[] {
       folder: 'ACTIVE',
       calendarDate: null,
       items: [
-        { id: 'r1', text: 'Verify no INTERNET permission in manifest', isChecked: true },
-        { id: 'r2', text: 'Test Greek (el) & English (en) strings', isChecked: true },
-        { id: 'r3', text: 'Run GitHub Actions build-apk workflow', isChecked: true },
+        { id: 'r1', text: 'Configure standalone web app manifest', isChecked: true },
+        { id: 'r2', text: 'Enable Cache-First service worker offline', isChecked: true },
+        { id: 'r3', text: 'Deploy to GitHub Pages via workflow', isChecked: true },
       ],
       reminder: null,
       createdAt: now - 86400_000 * 4,

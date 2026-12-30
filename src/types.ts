@@ -5,7 +5,7 @@ export type SortMode = 'modified_desc' | 'created_desc' | 'alpha_asc' | 'color';
 export type ViewMode = 'list' | 'grid' | 'details';
 export type LanguageCode = 'en' | 'el';
 export type ThemeMode = 'light' | 'dark';
-export type AppTab = 'notes' | 'calendar' | 'widgets' | 'android';
+export type AppTab = 'notes' | 'calendar' | 'widgets';
 
 export type NoteColorKey =
   | 'yellow'
