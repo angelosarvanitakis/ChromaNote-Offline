@@ -1,6 +1,6 @@
 import { useRef } from 'react';
-import { Download, Globe, KeyRound, Moon, Sun, Trash2, Upload, X } from 'lucide-react';
-import { AppSettings, NoteRecord } from '../types';
+import { Bold, Download, Globe, KeyRound, Moon, Sun, Trash2, Type, Upload, X } from 'lucide-react';
+import { AppSettings, FontSizeMode, NoteRecord } from '../types';
 import { t } from '../i18n';
 
 interface SettingsModalProps {
@@ -41,6 +41,8 @@ export function SettingsModal({
         viewMode: settings.viewMode,
         sortMode: settings.sortMode,
         masterPinHash: settings.masterPinHash,
+        fontSize: settings.fontSize,
+        boldText: settings.boldText,
       },
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
@@ -183,6 +185,73 @@ export function SettingsModal({
                 {t(lang, 'dark')}
               </button>
             </div>
+          </div>
+
+          {/* Font Size */}
+          <div className="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <Type className="w-4 h-4 text-[#636159] dark:text-[#A3A096]" />
+              <div>
+                <div className="text-sm font-semibold text-[#1C1B18] dark:text-[#EDEBE6]">
+                  {t(lang, 'fontSize')}
+                </div>
+                <div className="text-xs text-[#636159] dark:text-[#A3A096]">
+                  {t(lang, settings.fontSize === 'normal' ? 'fontNormal' : settings.fontSize === 'large' ? 'fontLarge' : 'fontXLarge')}
+                </div>
+              </div>
+            </div>
+            <div className="flex items-center gap-1 p-1 rounded-lg bg-[#F5F4F0] dark:bg-[#121210]">
+              {([
+                { key: 'normal', label: t(lang, 'fontNormal') },
+                { key: 'large', label: t(lang, 'fontLarge') },
+                { key: 'xlarge', label: t(lang, 'fontXLarge') },
+              ] as Array<{ key: FontSizeMode; label: string }>).map((opt) => (
+                <button
+                  key={opt.key}
+                  onClick={() => onUpdateSettings({ fontSize: opt.key })}
+                  className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${
+                    settings.fontSize === opt.key
+                      ? 'bg-white dark:bg-[#2A2A26] text-[#1C1B18] dark:text-[#EDEBE6] shadow-sm'
+                      : 'text-[#636159] dark:text-[#A3A096]'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Bold / High-Contrast Text */}
+          <div className="px-6 py-4 flex items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <Bold className="w-4 h-4 text-[#636159] dark:text-[#A3A096]" />
+              <div>
+                <div className="text-sm font-semibold text-[#1C1B18] dark:text-[#EDEBE6]">
+                  {t(lang, 'boldText')}
+                </div>
+                <div className="text-xs text-[#636159] dark:text-[#A3A096]">
+                  {t(lang, 'boldTextDesc')}
+                </div>
+              </div>
+            </div>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={settings.boldText}
+              aria-label={t(lang, 'boldText')}
+              onClick={() => onUpdateSettings({ boldText: !settings.boldText })}
+              className={`relative w-11 h-6 rounded-full transition-colors shrink-0 ${
+                settings.boldText
+                  ? 'bg-[#1C1B18] dark:bg-[#E8C840]'
+                  : 'bg-black/15 dark:bg-white/20'
+              }`}
+            >
+              <span
+                className={`absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-white dark:bg-[#121210] shadow-sm transition-transform ${
+                  settings.boldText ? 'translate-x-5' : 'translate-x-0'
+                }`}
+              />
+            </button>
           </div>
 
           {/* Master PIN */}

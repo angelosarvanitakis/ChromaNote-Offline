@@ -18,6 +18,8 @@ export const DEFAULT_SETTINGS: AppSettings = {
   masterPinHash: null,
   widgetNoteId: 'seed-1',
   widgetSize: '2x2',
+  fontSize: 'normal',
+  boldText: false,
 };
 
 export function createSeedNotes(): NoteRecord[] {

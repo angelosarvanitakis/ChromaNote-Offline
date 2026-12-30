@@ -22,6 +22,7 @@ import {
   AppSettings,
   AppTab,
   getColorDef,
+  getTypographyClasses,
   NOTE_COLORS,
   NoteColorKey,
   NoteFolder,
@@ -63,6 +64,7 @@ export default function App() {
   const fabRef = useRef<HTMLDivElement>(null);
   const lang = settings.language;
   const isOnline = useOnlineStatus();
+  const typo = getTypographyClasses(settings.fontSize, settings.boldText);
 
   useEffect(() => {
     saveNotes(notes);
@@ -468,8 +470,8 @@ export default function App() {
                         <div>
                           <div className="flex items-start justify-between gap-2">
                             <h3
-                              className={`font-bold leading-snug ${
-                                settings.viewMode === 'list' ? 'text-[15px] truncate' : 'text-base line-clamp-2'
+                              className={`${typo.weightTitle} leading-snug ${
+                                settings.viewMode === 'list' ? `${typo.cardTitle} truncate` : `${typo.cardTitleGrid} line-clamp-2`
                               } ${allDone ? 'line-through opacity-70' : ''}`}
                             >
                               {note.title || t(lang, 'untitled')}
@@ -481,7 +483,7 @@ export default function App() {
                             </div>
                           </div>
 
-                          <div className={`mt-1.5 text-xs opacity-80 ${settings.viewMode === 'list' ? 'truncate' : 'line-clamp-4 whitespace-pre-line leading-relaxed'}`}>
+                          <div className={`mt-1.5 ${typo.cardBody} ${typo.weightBody} opacity-85 ${settings.viewMode === 'list' ? 'truncate' : 'line-clamp-4 whitespace-pre-line leading-relaxed'}`}>
                             {note.isLocked ? (
                               t(lang, 'lockedPreview')
                             ) : note.type === 'CHECKLIST' ? (
@@ -574,6 +576,8 @@ export default function App() {
             notes={notes}
             lang={lang}
             theme={settings.theme}
+            fontSize={settings.fontSize}
+            boldText={settings.boldText}
             onOpenNote={openNote}
             onCreateForDate={(dateIso, type) => createNote(type, dateIso)}
           />
@@ -626,6 +630,8 @@ export default function App() {
           note={activeNote}
           lang={lang}
           theme={settings.theme}
+          fontSize={settings.fontSize}
+          boldText={settings.boldText}
           hasPinConfigured={Boolean(settings.masterPinHash)}
           onChange={updateNote}
           onClose={() => setActiveNoteId(null)}
@@ -661,6 +667,8 @@ export default function App() {
                 language: importedSettings.language ?? settings.language,
                 theme: importedSettings.theme ?? settings.theme,
                 masterPinHash: importedSettings.masterPinHash ?? settings.masterPinHash,
+                fontSize: importedSettings.fontSize ?? settings.fontSize,
+                boldText: importedSettings.boldText ?? settings.boldText,
               });
             }
           }}

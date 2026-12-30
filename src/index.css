@@ -19,28 +19,44 @@
   }
 }
 
+:root {
+  --paper-line-h: 32px;
+}
+
+.paper-scale-normal {
+  --paper-line-h: 32px;
+}
+
+.paper-scale-large {
+  --paper-line-h: 38px;
+}
+
+.paper-scale-xlarge {
+  --paper-line-h: 44px;
+}
+
 .lined-paper-light {
   background-image: repeating-linear-gradient(
     to bottom,
     transparent 0px,
-    transparent 31px,
-    rgba(28, 27, 24, 0.11) 31px,
-    rgba(28, 27, 24, 0.11) 32px
+    transparent calc(var(--paper-line-h) - 1px),
+    rgba(28, 27, 24, 0.12) calc(var(--paper-line-h) - 1px),
+    rgba(28, 27, 24, 0.12) var(--paper-line-h)
   );
-  background-position: 0 38px;
-  line-height: 32px;
+  background-position: 0 calc(var(--paper-line-h) + 6px);
+  line-height: var(--paper-line-h);
 }
 
 .lined-paper-dark {
   background-image: repeating-linear-gradient(
     to bottom,
     transparent 0px,
-    transparent 31px,
-    rgba(255, 255, 255, 0.11) 31px,
-    rgba(255, 255, 255, 0.11) 32px
+    transparent calc(var(--paper-line-h) - 1px),
+    rgba(255, 255, 255, 0.12) calc(var(--paper-line-h) - 1px),
+    rgba(255, 255, 255, 0.12) var(--paper-line-h)
   );
-  background-position: 0 38px;
-  line-height: 32px;
+  background-position: 0 calc(var(--paper-line-h) + 6px);
+  line-height: var(--paper-line-h);
 }
 
 .tabular-nums {

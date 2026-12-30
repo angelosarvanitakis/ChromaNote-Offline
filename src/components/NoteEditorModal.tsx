@@ -19,7 +19,9 @@ import {
   Unlock,
 } from 'lucide-react';
 import {
+  FontSizeMode,
   getColorDef,
+  getTypographyClasses,
   LanguageCode,
   NOTE_COLORS,
   NoteRecord,
@@ -32,6 +34,8 @@ interface NoteEditorModalProps {
   note: NoteRecord;
   lang: LanguageCode;
   theme: ThemeMode;
+  fontSize: FontSizeMode;
+  boldText: boolean;
   hasPinConfigured: boolean;
   onChange: (updated: NoteRecord) => void;
   onClose: () => void;
@@ -54,6 +58,8 @@ export function NoteEditorModal({
   note,
   lang,
   theme,
+  fontSize,
+  boldText,
   hasPinConfigured,
   onChange,
   onClose,
@@ -94,6 +100,7 @@ export function NoteEditorModal({
   const isDarkSurface = theme === 'dark' || note.colorKey === 'black';
   const bg = theme === 'dark' ? color.bgDark : color.bgLight;
   const fg = isDarkSurface ? color.textDark : color.textLight;
+  const typo = getTypographyClasses(fontSize, boldText);
 
   const update = (patch: Partial<NoteRecord>) => {
     onChange({
@@ -383,7 +390,7 @@ export function NoteEditorModal({
             value={note.title}
             onChange={(e) => update({ title: e.target.value })}
             placeholder={t(lang, 'titlePlaceholder')}
-            className={`w-full bg-transparent text-2xl font-bold focus:outline-none placeholder:opacity-45 ${
+            className={`w-full bg-transparent ${typo.editorTitle} ${typo.weightTitle} focus:outline-none placeholder:opacity-45 ${
               allChecklistDone ? 'line-through opacity-75' : ''
             }`}
           />
@@ -435,9 +442,9 @@ export function NoteEditorModal({
         {/* Body */}
         <div className="flex-1 overflow-y-auto">
           {note.type === 'TEXT' ? (
-            <div className={`min-h-full px-6 py-4 ${isDarkSurface ? 'lined-paper-dark' : 'lined-paper-light'}`}>
+            <div className={`min-h-full px-6 py-4 ${typo.paperScale} ${isDarkSurface ? 'lined-paper-dark' : 'lined-paper-light'}`}>
               {textReadMode ? (
-                <div className="whitespace-pre-wrap text-[16px] leading-[32px] font-serif">
+                <div className={`whitespace-pre-wrap ${typo.editorBody} ${typo.weightBody} font-serif`}>
                   {note.content ? renderInteractiveContent(note.content) : <span className="opacity-45">{t(lang, 'textPlaceholder')}</span>}
                 </div>
               ) : (
@@ -445,7 +452,7 @@ export function NoteEditorModal({
                   value={note.content}
                   onChange={(e) => update({ content: e.target.value })}
                   placeholder={t(lang, 'textPlaceholder')}
-                  className="w-full min-h-[52vh] bg-transparent resize-none focus:outline-none text-[16px] leading-[32px] placeholder:opacity-45 font-serif"
+                  className={`w-full min-h-[52vh] bg-transparent resize-none focus:outline-none ${typo.editorBody} ${typo.weightBody} placeholder:opacity-45 font-serif`}
                 />
               )}
               <p className="mt-4 text-xs opacity-60">{t(lang, 'wikiHint')}</p>
@@ -534,7 +541,7 @@ export function NoteEditorModal({
                           )}
                         </span>
                         <span
-                          className={`text-[15px] ${
+                          className={`${typo.checklistItem} ${typo.weightBody} ${
                             item.isChecked ? 'line-through opacity-55' : ''
                           }`}
                         >

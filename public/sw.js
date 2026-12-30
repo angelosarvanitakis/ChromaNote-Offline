@@ -1,4 +1,4 @@
-const CACHE_NAME = 'chromanote-offline-v1';
+const CACHE_NAME = 'chromanote-offline-v2';
 
 const PRECACHE_URLS = [
   './',
@@ -11,6 +11,16 @@ const PRECACHE_URLS = [
   './pwa-512x512.png',
   './pwa-maskable-512x512.png',
 ];
+
+function isDevPath(pathname) {
+  return (
+    pathname.startsWith('/@vite') ||
+    pathname.startsWith('/@react-refresh') ||
+    pathname.startsWith('/@fs') ||
+    pathname.startsWith('/src/') ||
+    pathname.startsWith('/node_modules/')
+  );
+}
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -47,36 +57,28 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
 
-  // Navigation requests: serve cached app shell offline-first
+  // Never intercept or cache Vite dev server modules
+  if (url.origin === self.location.origin && isDevPath(url.pathname)) {
+    return;
+  }
+
+  // Navigation requests: Network-First so new deployments appear immediately, offline falls back to cache
   if (request.mode === 'navigate') {
     event.respondWith(
-      caches.match('./index.html').then((cached) => {
-        if (cached) {
-          // Silently refresh in background when online
-          fetch(request)
-            .then((resp) => {
-              if (resp && resp.ok) {
-                caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', resp.clone()));
-              }
-            })
-            .catch(() => undefined);
-          return cached;
-        }
-        return fetch(request)
-          .then((resp) => {
-            if (resp && resp.ok) {
-              const clone = resp.clone();
-              caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', clone));
-            }
-            return resp;
-          })
-          .catch(() => caches.match('./'));
-      })
+      fetch(request, { cache: 'no-store' })
+        .then((resp) => {
+          if (resp && resp.ok) {
+            const clone = resp.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', clone));
+          }
+          return resp;
+        })
+        .catch(() => caches.match('./index.html').then((cached) => cached || caches.match('./')))
     );
     return;
   }
 
-  // Cache-First strategy for all app assets, JS, CSS, icons, and fonts
+  // Cache-First strategy for all static app assets, JS/CSS bundles, icons, and fonts
   event.respondWith(
     caches.match(request).then((cachedResponse) => {
       if (cachedResponse) {
@@ -96,7 +98,6 @@ self.addEventListener('fetch', (event) => {
           return networkResponse;
         })
         .catch(() => {
-          // If offline and asset isn't cached, return index fallback only for document requests
           if (request.destination === 'document') {
             return caches.match('./index.html');
           }

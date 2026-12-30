@@ -1,5 +1,5 @@
 import { Lock } from 'lucide-react';
-import { AppSettings, getColorDef, NoteRecord } from '../types';
+import { AppSettings, getColorDef, getTypographyClasses, NoteRecord } from '../types';
 import { t } from '../i18n';
 
 interface WidgetPreviewPanelProps {
@@ -31,6 +31,7 @@ export function WidgetPreviewPanel({
   const isDarkSurface = settings.theme === 'dark' || selected?.colorKey === 'black';
   const bg = settings.theme === 'dark' ? color.bgDark : color.bgLight;
   const fg = isDarkSurface ? color.textDark : color.textLight;
+  const typo = getTypographyClasses(settings.fontSize, settings.boldText);
 
   const allDone =
     selected?.type === 'CHECKLIST' &&
@@ -134,21 +135,21 @@ export function WidgetPreviewPanel({
             ) : (
               <>
                 <div
-                  className={`font-bold leading-snug line-clamp-2 ${
-                    settings.widgetSize === '1x1' ? 'text-xs' : 'text-sm'
+                  className={`${typo.weightTitle} leading-snug line-clamp-2 ${
+                    settings.widgetSize === '1x1' ? 'text-xs' : typo.cardTitle
                   } ${allDone ? 'line-through opacity-75' : ''}`}
                 >
                   {selected.title || t(lang, 'untitled')}
                 </div>
 
                 {selected.isLocked ? (
-                  <div className="mt-2 flex items-center gap-1.5 text-xs opacity-75">
+                  <div className={`mt-2 flex items-center gap-1.5 ${typo.cardBody} opacity-75`}>
                     <Lock className="w-3.5 h-3.5 shrink-0" />
                     <span className="truncate">{t(lang, 'lockedPreview')}</span>
                   </div>
                 ) : (
                   settings.widgetSize !== '1x1' && (
-                    <div className="mt-2 text-xs opacity-80 space-y-1 overflow-hidden">
+                    <div className={`mt-2 ${typo.cardBody} ${typo.weightBody} opacity-85 space-y-1 overflow-hidden`}>
                       {selected.type === 'CHECKLIST' ? (
                         selected.items.slice(0, settings.widgetSize === '4x2' ? 5 : 6).map((it) => (
                           <div key={it.id} className="truncate">

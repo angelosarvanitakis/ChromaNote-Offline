@@ -5,6 +5,7 @@ export type SortMode = 'modified_desc' | 'created_desc' | 'alpha_asc' | 'color';
 export type ViewMode = 'list' | 'grid' | 'details';
 export type LanguageCode = 'en' | 'el';
 export type ThemeMode = 'light' | 'dark';
+export type FontSizeMode = 'normal' | 'large' | 'xlarge';
 export type AppTab = 'notes' | 'calendar' | 'widgets';
 
 export type NoteColorKey =
@@ -83,4 +84,50 @@ export interface AppSettings {
   masterPinHash: string | null;
   widgetNoteId: string | null;
   widgetSize: '1x1' | '2x2' | '4x2';
+  fontSize: FontSizeMode;
+  boldText: boolean;
+}
+
+export function getTypographyClasses(fontSize: FontSizeMode, boldText: boolean) {
+  const scale = {
+    normal: {
+      cardTitle: 'text-[15px]',
+      cardTitleGrid: 'text-base',
+      cardBody: 'text-xs',
+      editorTitle: 'text-2xl',
+      editorBody: 'text-[16px] leading-[32px]',
+      checklistItem: 'text-[15px]',
+      paperScale: 'paper-scale-normal',
+      calDayNum: 'text-xs sm:text-sm',
+      calEntry: 'text-[10px] sm:text-[11px]',
+    },
+    large: {
+      cardTitle: 'text-[17px]',
+      cardTitleGrid: 'text-lg',
+      cardBody: 'text-sm',
+      editorTitle: 'text-[26px]',
+      editorBody: 'text-[19px] leading-[38px]',
+      checklistItem: 'text-[18px]',
+      paperScale: 'paper-scale-large',
+      calDayNum: 'text-sm sm:text-base',
+      calEntry: 'text-[11px] sm:text-xs',
+    },
+    xlarge: {
+      cardTitle: 'text-[20px]',
+      cardTitleGrid: 'text-xl',
+      cardBody: 'text-base',
+      editorTitle: 'text-[30px]',
+      editorBody: 'text-[22px] leading-[44px]',
+      checklistItem: 'text-[21px]',
+      paperScale: 'paper-scale-xlarge',
+      calDayNum: 'text-base sm:text-lg',
+      calEntry: 'text-xs sm:text-[13px]',
+    },
+  }[fontSize];
+
+  return {
+    ...scale,
+    weightTitle: boldText ? 'font-extrabold' : 'font-bold',
+    weightBody: boldText ? 'font-semibold' : 'font-normal',
+  };
 }
